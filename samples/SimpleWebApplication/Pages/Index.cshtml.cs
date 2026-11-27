@@ -1,18 +1,22 @@
+using FlipSwitch.Abstractions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace SimpleWebApplication.Pages;
 
-public class IndexModel : PageModel
+public class IndexModel(IConfigurator configurator, ILogger<IndexModel> logger) : PageModel
 {
-    private readonly ILogger<IndexModel> _logger;
+    
+    public string TheFeatureFromConfig { get; set; }
 
-    public IndexModel(ILogger<IndexModel> logger)
+    public async Task OnGet()
     {
-        _logger = logger;
+        var conf = await configurator.GetConfig<MyTestConfig>("Teste");
+        TheFeatureFromConfig = conf.TheFeature;
     }
 
-    public void OnGet()
+    class MyTestConfig
     {
+        public string TheFeature { get; set; }
     }
 }

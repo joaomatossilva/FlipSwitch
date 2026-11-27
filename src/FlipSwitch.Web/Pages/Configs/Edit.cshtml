@@ -17,6 +17,7 @@
             <div class="form-group">
                 <label asp-for="Config.Name" class="control-label"></label>
                 @Html.DisplayFor(model => model.Config.Name)
+                @Html.HiddenFor(model =>  model.Config.Name)
             </div>
             <div class="form-group">
                 <div id="jsoneditor" style="width: 400px; height: 400px;"></div>
